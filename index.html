@@ -4,6 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>2027 Calendar Planner</title>
+
+  <!-- Browser Tab Favicon & Bookmark Icons -->
+  <link rel="icon" type="image/jpeg" href="logo01.jpg">
+  <link rel="shortcut icon" type="image/jpeg" href="logo01.jpg">
+  <link rel="apple-touch-icon" href="logo01.jpg">
+
+  <!-- Hyperlink / Social Share Thumbnails (Open Graph & Twitter Cards) -->
+  <meta property="og:title" content="2027 Calendar Planner">
+  <meta property="og:description" content="Strategic Program Roadmap & Planning Dashboard">
+  <meta property="og:image" content="https://dresetar-prog.github.io/2027-Calendar/logo01.jpg">
+  <meta property="og:url" content="https://dresetar-prog.github.io/2027-Calendar/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="2027 Calendar Planner">
+  <meta name="twitter:description" content="Strategic Program Roadmap & Planning Dashboard">
+  <meta name="twitter:image" content="https://dresetar-prog.github.io/2027-Calendar/logo01.jpg">
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts -->
@@ -123,10 +140,9 @@
   <!-- Main Application Header & Controls -->
   <header class="w-full max-w-[1440px] mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 no-print">
     <div>
-      <div class="flex items-center gap-3">
-        <span class="bg-indigo-600 text-white p-2.5 rounded-xl shadow-md">
-          <i class="fa-solid fa-timeline text-lg"></i>
-        </span>
+      <div class="flex items-center gap-3.5">
+        <!-- Brand Logo in Top Left Corner -->
+        <img src="logo01.jpg" alt="Logo" class="w-10 h-10 rounded-full object-cover shadow-sm border border-slate-200">
         <div>
           <h1 class="text-2xl font-bold tracking-tight text-slate-900">2027</h1>
           <p class="text-xs text-slate-500 font-medium">Drag milestones or bars to shift dates</p>
@@ -396,7 +412,6 @@
       return `${months[mIdx]} ${dStr}`;
     }
 
-    // Helper: Hex color to RGBA for soft bar fills
     function hexToRgba(hex, alpha) {
       let c = hex.replace('#', '');
       if (c.length === 3) c = c.split('').map(x => x + x).join('');
@@ -419,28 +434,28 @@
     ];
 
     const INITIAL_MILESTONES = [
-      // FastPath Program (Phase Bars for Cohorts, Pin for Pitches)
+      // FastPath Program
       { id: "fp-1", lane: "fastpath", title: "Spring FastPath", date: "2027-04-19", endDate: "2027-05-28", location: "", color: "#16a34a", row: "top" },
       { id: "fp-2", lane: "fastpath", title: "Spring FastPath Pitch", date: "2027-06-03", endDate: "2027-06-04", location: "San Diego", color: "#dc2626", row: "bottom" },
       { id: "fp-3", lane: "fastpath", title: "Fall FastPath", date: "2027-10-25", endDate: "2027-12-10", location: "", color: "#16a34a", row: "top" },
       { id: "fp-4", lane: "fastpath", title: "Fall FastPath Pitch", date: "2027-12-16", endDate: "2027-12-17", location: "San Diego", color: "#dc2626", row: "bottom" },
       
-      // Holidays (Operational Breaks)
+      // Holidays
       { id: "fp-pause", lane: "fastpath", title: "Thanksgiving Break", date: "2027-11-22", endDate: "2027-11-26", location: "Pause", color: "#d97706", row: "top", isHoliday: true },
       { id: "fp-xmas", lane: "fastpath", title: "Christmas Break", date: "2027-12-20", endDate: "2027-12-24", location: "Pause", color: "#d97706", row: "top", isHoliday: true },
       
-      // Passport Community Program (Multi-Week Phase Bars)
+      // Passport Community Program
       { id: "pc-1", lane: "passport", title: "MC 5", date: "2027-01-12", endDate: "2027-03-02", location: "", color: "#475569", row: "top" },
       { id: "pc-2", lane: "passport", title: "MC 6", date: "2027-03-16", endDate: "2027-05-04", location: "", color: "#475569", row: "bottom" },
       { id: "pc-3", lane: "passport", title: "MC 7", date: "2027-05-18", endDate: "2027-07-06", location: "", color: "#475569", row: "top" },
       { id: "pc-4", lane: "passport", title: "MC 8", date: "2027-07-20", endDate: "2027-09-07", location: "", color: "#475569", row: "bottom" },
       { id: "pc-5", lane: "passport", title: "MC 9", date: "2027-09-21", endDate: "2027-11-09", location: "", color: "#475569", row: "top" },
 
-      // Zebra Program (14-Week Phase Bars)
+      // Zebra Program
       { id: "zb-1", lane: "zebra", title: "Zebra Cohort 1", date: "2027-01-21", endDate: "2027-04-29", location: "", color: "#334155", row: "top" },
       { id: "zb-2", lane: "zebra", title: "Zebra Cohort 2", date: "2027-05-20", endDate: "2027-08-26", location: "", color: "#334155", row: "bottom" },
 
-      // Capital Activation Events (Milestone Pins)
+      // Capital Activation Events
       { id: "cae-1", lane: "cae", title: "CAE New York City", date: "2027-02-01", endDate: "2027-02-03", location: "", color: "#16a34a", row: "top" },
       { id: "cae-2", lane: "cae", title: "CAE Pittsburgh", date: "2027-04-06", endDate: "2027-04-08", location: "", color: "#16a34a", row: "bottom" },
       { id: "cae-3", lane: "cae", title: "CAE Chicago", date: "2027-05-11", endDate: "2027-05-13", location: "", color: "#16a34a", row: "top" },
@@ -448,28 +463,27 @@
       { id: "cae-5", lane: "cae", title: "CAE Baltimore", date: "2027-10-05", endDate: "2027-10-07", location: "", color: "#16a34a", row: "top" },
       { id: "cae-6", lane: "cae", title: "CAE San Diego", date: "2027-10-26", endDate: "2027-10-28", location: "", color: "#16a34a", row: "bottom" },
 
-      // RISE Event (Milestone Pins)
+      // RISE Event
       { id: "rise-1", lane: "rise", title: "RISE Chicago", date: "2027-05-06", endDate: "2027-05-06", location: "", color: "#475569", row: "top" },
       { id: "rise-2", lane: "rise", title: "RISE Newark", date: "2027-07-08", endDate: "2027-07-08", location: "", color: "#2563eb", row: "bottom" },
       { id: "rise-3", lane: "rise", title: "RISE San Diego", date: "2027-10-21", endDate: "2027-10-21", location: "", color: "#2563eb", row: "bottom" },
       { id: "rise-4", lane: "rise", title: "RISE TBD", date: "2027-12-09", endDate: "2027-12-09", location: "", color: "#92400e", row: "top" },
 
-      // SIFP Grant (Milestone Pins)
+      // SIFP Grant
       { id: "sifp-1", lane: "sifp", title: "Q4 2026", date: "2027-01-21", endDate: "2027-01-21", location: "", color: "#0284c7", row: "top" },
       { id: "sifp-2", lane: "sifp", title: "Q1 2027", date: "2027-04-22", endDate: "2027-04-22", location: "", color: "#0284c7", row: "bottom" },
       { id: "sifp-3", lane: "sifp", title: "Q2 2027", date: "2027-07-22", endDate: "2027-07-22", location: "", color: "#0284c7", row: "top" },
       { id: "sifp-4", lane: "sifp", title: "Q3 2027", date: "2027-10-28", endDate: "2027-10-28", location: "", color: "#0284c7", row: "bottom" },
 
-      // National Grant (Milestone Pins)
+      // National Grant
       { id: "nat-1", lane: "national", title: "Kitty Fund", date: "2027-05-04", endDate: "2027-05-04", location: "", color: "#f59e0b", row: "top" },
       { id: "nat-2", lane: "national", title: "Pride Fund", date: "2027-06-29", endDate: "2027-06-29", location: "", color: "#f59e0b", row: "bottom" },
       { id: "nat-3", lane: "national", title: "Veterans", date: "2027-11-09", endDate: "2027-11-09", location: "", color: "#d97706", row: "top" },
 
-      // WPO Event (Milestone Pin)
+      // WPO Event
       { id: "wpo-1", lane: "wpo", title: "WPO Summit", date: "2027-05-12", endDate: "2027-05-14", location: "Palm Springs", color: "#78350f", row: "top" }
     ];
 
-    // Local Storage Key v3 triggers fresh schema render automatically
     let milestones = JSON.parse(localStorage.getItem('roadmap_milestones_2027_v3')) || [...INITIAL_MILESTONES];
     let showHolidays = false;
 
@@ -527,7 +541,6 @@
           const endPercent = dayOfYearToPercentage(endDay + 1);
           const spanPercent = endPercent - startPercent;
 
-          // Pattern 1: Determine if this item is a Phase Bar or a Milestone Pin
           const isPhaseBar = durationDays > 7;
           const isHoliday = !!item.isHoliday;
 
@@ -538,7 +551,6 @@
           const verticalOffset = item.row === "bottom" ? "bottom: 10px;" : "top: 10px;";
           const itemColor = item.color || "#16a34a";
 
-          // Format Date Label
           let dateText = formatDateDisplay(item.date);
           if (item.endDate && item.endDate !== item.date) {
             dateText += ` – ${formatDateDisplay(item.endDate)}`;
@@ -548,7 +560,6 @@
           }
 
           if (isHoliday) {
-            // Holiday Striped Pause Bar
             chip.classList.add("holiday-bar", "px-3", "py-1.5", "z-0");
             chip.style = `left: ${startPercent}%; ${verticalOffset}`;
             chip.innerHTML = `
@@ -559,7 +570,6 @@
               </div>
             `;
           } else if (isPhaseBar) {
-            // Pattern 1: Multi-Week Phase Bar
             chip.classList.add("phase-bar", "z-10");
             const renderedWidth = Math.max(spanPercent, 11);
             chip.style = `left: ${startPercent}%; width: ${renderedWidth}%; ${verticalOffset} background-color: ${hexToRgba(itemColor, 0.08)}; border-color: ${hexToRgba(itemColor, 0.45)};`;
@@ -572,10 +582,8 @@
               </div>
             `;
           } else {
-            // Pattern 1: Milestone Pin (Single-Day / Short Events)
             chip.classList.add("milestone-pin", "px-2.5", "py-1.5", "gap-2", "z-20");
 
-            // Safe Right-Edge Reverse Docking
             const isNearRightEdge = startPercent > 79;
             if (isNearRightEdge) {
               chip.style = `left: ${Math.min(startPercent, 98.8)}%; ${verticalOffset} transform: translateX(-100%);`;
@@ -621,7 +629,6 @@
         const rect = timelineArea.getBoundingClientRect();
         startLeft = parseFloat(element.style.left);
 
-        // Calculate original duration in days to shift endDate synchronously
         const sDay = dateToDayOfYear(item.date);
         const eDay = item.endDate ? dateToDayOfYear(item.endDate) : sDay;
         const durationDays = eDay - sDay;
