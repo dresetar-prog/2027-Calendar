@@ -171,7 +171,7 @@
       </button>
 
       <!-- Full Screen Mode -->
-      <button id="presentationModeBtn" class="flex items-center gap-2 px-3 py-2 text-xs font-semibold rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition shadow-sm">
+      <button id="presentationModeBtn" class="flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition shadow-sm">
         <i class="fa-solid fa-expand"></i>
         <span>Slide Mode</span>
       </button>
@@ -444,12 +444,12 @@
       { id: "fp-pause", lane: "fastpath", title: "Thanksgiving Break", date: "2027-11-22", endDate: "2027-11-26", location: "Pause", color: "#d97706", row: "top", isHoliday: true },
       { id: "fp-xmas", lane: "fastpath", title: "Christmas Break", date: "2027-12-20", endDate: "2027-12-24", location: "Pause", color: "#d97706", row: "top", isHoliday: true },
       
-      // Passport Community Program
-      { id: "pc-1", lane: "passport", title: "MC 5", date: "2027-01-12", endDate: "2027-03-02", location: "", color: "#475569", row: "top" },
-      { id: "pc-2", lane: "passport", title: "MC 6", date: "2027-03-16", endDate: "2027-05-04", location: "", color: "#475569", row: "bottom" },
-      { id: "pc-3", lane: "passport", title: "MC 7", date: "2027-05-18", endDate: "2027-07-06", location: "", color: "#475569", row: "top" },
-      { id: "pc-4", lane: "passport", title: "MC 8", date: "2027-07-20", endDate: "2027-09-07", location: "", color: "#475569", row: "bottom" },
-      { id: "pc-5", lane: "passport", title: "MC 9", date: "2027-09-21", endDate: "2027-11-09", location: "", color: "#475569", row: "top" },
+      // Passport Community Program (Multi-Week Phase Bars with Topics)
+      { id: "pc-1", lane: "passport", title: "MC 5: Marketing", date: "2027-01-12", endDate: "2027-03-02", location: "", color: "#475569", row: "top" },
+      { id: "pc-2", lane: "passport", title: "MC 6: Operations", date: "2027-03-16", endDate: "2027-05-04", location: "", color: "#475569", row: "bottom" },
+      { id: "pc-3", lane: "passport", title: "MC 7: Finance", date: "2027-05-18", endDate: "2027-07-06", location: "", color: "#475569", row: "top" },
+      { id: "pc-4", lane: "passport", title: "MC 8: Sales", date: "2027-07-20", endDate: "2027-09-07", location: "", color: "#475569", row: "bottom" },
+      { id: "pc-5", lane: "passport", title: "MC 9: Leadership", date: "2027-09-21", endDate: "2027-11-09", location: "", color: "#475569", row: "top" },
 
       // Zebra Program
       { id: "zb-1", lane: "zebra", title: "Zebra Cohort 1", date: "2027-01-21", endDate: "2027-04-29", location: "", color: "#334155", row: "top" },
@@ -484,16 +484,17 @@
       { id: "wpo-1", lane: "wpo", title: "WPO Summit", date: "2027-05-12", endDate: "2027-05-14", location: "Palm Springs", color: "#78350f", row: "top" }
     ];
 
-    let milestones = JSON.parse(localStorage.getItem('roadmap_milestones_2027_v3')) || [...INITIAL_MILESTONES];
+    // Auto-update to v4 to immediately pull the new Masterclass titles
+    let milestones = JSON.parse(localStorage.getItem('roadmap_milestones_2027_v4')) || [...INITIAL_MILESTONES];
     let showHolidays = false;
 
     function persistState() {
-      localStorage.setItem('roadmap_milestones_2027_v3', JSON.stringify(milestones));
+      localStorage.setItem('roadmap_milestones_2027_v4', JSON.stringify(milestones));
     }
 
     function revertToOriginal() {
       if (confirm("Reset all milestones and bars back to master baseline?")) {
-        localStorage.removeItem('roadmap_milestones_2027_v3');
+        localStorage.removeItem('roadmap_milestones_2027_v4');
         milestones = JSON.parse(JSON.stringify(INITIAL_MILESTONES));
         persistState();
         renderBoard();
