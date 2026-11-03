@@ -52,6 +52,7 @@
       border-bottom: 1px solid #cbd5e1;
       min-height: 84px;
       position: relative;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
     }
     .swimlane-row:last-child {
       border-bottom: none;
@@ -103,6 +104,18 @@
       align-items: center;
       min-width: 130px;
     }
+    /* Row Drag and Drop Styles */
+    .swimlane-row.drag-over {
+      border-top: 2.5px solid #4f46e5 !important;
+      background-color: #f5f3ff !important;
+    }
+    .swimlane-drag-handle {
+      cursor: grab;
+      touch-action: none;
+    }
+    .swimlane-drag-handle:active {
+      cursor: grabbing;
+    }
     @media print {
       .no-print {
         display: none !important;
@@ -141,11 +154,10 @@
   <header class="w-full max-w-[1440px] mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 no-print">
     <div>
       <div class="flex items-center gap-3.5">
-        <!-- Brand Logo in Top Left Corner -->
         <img src="logo01.jpg" alt="Logo" class="w-10 h-10 rounded-full object-cover shadow-sm border border-slate-200">
         <div>
           <h1 class="text-2xl font-bold tracking-tight text-slate-900">2027</h1>
-          <p class="text-xs text-slate-500 font-medium">Drag milestones or bars to shift dates</p>
+          <p class="text-xs text-slate-500 font-medium">Drag milestones horizontally &bull; Use handles (⋮⋮) to reorder swimlanes</p>
         </div>
       </div>
     </div>
@@ -153,7 +165,7 @@
     <!-- Action Toolbar -->
     <div class="flex flex-wrap items-center gap-2">
       <!-- Revert Button -->
-      <button id="revertOriginalBtn" class="flex items-center gap-2 px-3 py-2 text-xs font-semibold rounded-lg border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 transition shadow-sm" title="Reset all dates to master baseline">
+      <button id="revertOriginalBtn" class="flex items-center gap-2 px-3 py-2 text-xs font-semibold rounded-lg border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 transition shadow-sm" title="Reset all dates and swimlanes to master baseline">
         <i class="fa-solid fa-rotate-left text-rose-600"></i>
         <span>Revert to Baseline</span>
       </button>
@@ -171,7 +183,7 @@
       </button>
 
       <!-- Full Screen Mode -->
-      <button id="presentationModeBtn" class="flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition shadow-sm">
+      <button id="presentationModeBtn" class="flex items-center gap-2 px-3 py-2 text-xs font-semibold rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition shadow-sm">
         <i class="fa-solid fa-expand"></i>
         <span>Slide Mode</span>
       </button>
@@ -422,7 +434,7 @@
       return `rgba(${r}, ${g}, ${b}, ${alpha})`;
     }
 
-    const SWIMLANES = [
+    const BASE_SWIMLANES = [
       { id: "fastpath", name: "FastPath<br>Program", height: "min-h-[96px]" },
       { id: "passport", name: "Passport<br>Community<br>Program", height: "min-h-[88px]" },
       { id: "zebra", name: "Zebra<br>Program", height: "min-h-[80px]" },
@@ -484,18 +496,22 @@
       { id: "wpo-1", lane: "wpo", title: "WPO Summit", date: "2027-05-12", endDate: "2027-05-14", location: "Palm Springs", color: "#78350f", row: "top" }
     ];
 
-    // Auto-update to v4 to immediately pull the new Masterclass titles
+    // Load custom lane ordering or fallback to default
+    let swimlanes = JSON.parse(localStorage.getItem('roadmap_lanes_2027_v1')) || [...BASE_SWIMLANES];
     let milestones = JSON.parse(localStorage.getItem('roadmap_milestones_2027_v4')) || [...INITIAL_MILESTONES];
     let showHolidays = false;
 
     function persistState() {
       localStorage.setItem('roadmap_milestones_2027_v4', JSON.stringify(milestones));
+      localStorage.setItem('roadmap_lanes_2027_v1', JSON.stringify(swimlanes));
     }
 
     function revertToOriginal() {
-      if (confirm("Reset all milestones and bars back to master baseline?")) {
+      if (confirm("Reset all milestones and swimlane ordering back to master baseline?")) {
         localStorage.removeItem('roadmap_milestones_2027_v4');
+        localStorage.removeItem('roadmap_lanes_2027_v1');
         milestones = JSON.parse(JSON.stringify(INITIAL_MILESTONES));
+        swimlanes = JSON.parse(JSON.stringify(BASE_SWIMLANES));
         persistState();
         renderBoard();
       }
@@ -505,16 +521,78 @@
       const container = document.getElementById("swimlanesBody");
       container.innerHTML = "";
 
-      SWIMLANES.forEach((lane) => {
+      swimlanes.forEach((lane) => {
         const rowEl = document.createElement("div");
         rowEl.className = `grid grid-cols-[180px_1fr] swimlane-row ${lane.height} relative group`;
         rowEl.dataset.laneId = lane.id;
 
+        // Label Column with Grip Handle
         const labelCol = document.createElement("div");
-        labelCol.className = "p-3 border-r-2 border-slate-900 font-bold text-slate-800 text-[13px] flex items-center justify-end text-right pr-4 bg-slate-50/70 select-none leading-snug";
-        labelCol.innerHTML = lane.name;
+        labelCol.className = "p-2.5 border-r-2 border-slate-900 font-bold text-slate-800 text-[13px] flex items-center justify-between bg-slate-50/70 select-none leading-snug";
+
+        const dragHandle = document.createElement("span");
+        dragHandle.className = "swimlane-drag-handle text-slate-400 hover:text-indigo-600 px-1.5 py-1 text-sm transition-colors";
+        dragHandle.innerHTML = '<i class="fa-solid fa-grip-vertical"></i>';
+        dragHandle.title = "Drag to reorder swimlane";
+
+        // Enable HTML5 drag ONLY when user grabs the handle
+        dragHandle.addEventListener("mousedown", () => {
+          rowEl.draggable = true;
+        });
+
+        const labelText = document.createElement("span");
+        labelText.className = "text-right flex-1 pr-2.5";
+        labelText.innerHTML = lane.name;
+
+        labelCol.appendChild(dragHandle);
+        labelCol.appendChild(labelText);
         rowEl.appendChild(labelCol);
 
+        // Row Drag & Drop Handlers for Vertical Reordering
+        rowEl.addEventListener("dragstart", (e) => {
+          if (!rowEl.draggable) {
+            e.preventDefault();
+            return;
+          }
+          e.dataTransfer.setData("text/plain", lane.id);
+          e.dataTransfer.effectAllowed = "move";
+          rowEl.classList.add("opacity-40", "bg-indigo-50/60");
+        });
+
+        rowEl.addEventListener("dragend", () => {
+          rowEl.draggable = false;
+          rowEl.classList.remove("opacity-40", "bg-indigo-50/60");
+          document.querySelectorAll(".swimlane-row").forEach(r => r.classList.remove("drag-over"));
+        });
+
+        rowEl.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          e.dataTransfer.dropEffect = "move";
+          rowEl.classList.add("drag-over");
+        });
+
+        rowEl.addEventListener("dragleave", () => {
+          rowEl.classList.remove("drag-over");
+        });
+
+        rowEl.addEventListener("drop", (e) => {
+          e.preventDefault();
+          rowEl.classList.remove("drag-over");
+          const draggedId = e.dataTransfer.getData("text/plain");
+          const targetId = lane.id;
+          if (!draggedId || draggedId === targetId) return;
+
+          const fromIdx = swimlanes.findIndex(l => l.id === draggedId);
+          const toIdx = swimlanes.findIndex(l => l.id === targetId);
+          if (fromIdx !== -1 && toIdx !== -1) {
+            const [movedLane] = swimlanes.splice(fromIdx, 1);
+            swimlanes.splice(toIdx, 0, movedLane);
+            persistState();
+            renderBoard();
+          }
+        });
+
+        // Timeline Container
         const timelineArea = document.createElement("div");
         timelineArea.className = "relative h-full grid grid-cols-12 w-full";
         
@@ -617,6 +695,7 @@
       });
     }
 
+    // Horizontal Dragging for Milestones/Bars
     function makeDraggable(element, item, isPhaseBar) {
       let isDragging = false;
       let startX = 0;
@@ -664,6 +743,13 @@
         window.addEventListener("mouseup", onMouseUp);
       });
     }
+
+    // Release row draggable on any mouseup anywhere
+    window.addEventListener("mouseup", () => {
+      document.querySelectorAll(".swimlane-row").forEach(r => {
+        r.draggable = false;
+      });
+    });
 
     const modal = document.getElementById("milestoneModal");
     const form = document.getElementById("milestoneForm");
