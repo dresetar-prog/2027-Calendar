@@ -61,7 +61,6 @@
     .swimlane-row:last-child {
       border-bottom: none;
     }
-    /* Shared Milestone / Bar Base */
     .milestone-entity {
       position: absolute;
       transition: box-shadow 0.15s ease, transform 0.15s ease;
@@ -77,7 +76,6 @@
     .milestone-entity:hover {
       z-index: 30 !important;
     }
-    /* Pattern 1: Phase Bar (Multi-Week Programs) */
     .phase-bar {
       border-radius: 6px;
       border: 1px solid rgba(148, 163, 184, 0.4);
@@ -87,7 +85,6 @@
       align-items: center;
       min-width: 120px;
     }
-    /* Pattern 1: Milestone Pin (Single-Day / Short Events) */
     .milestone-pin {
       border-radius: 9999px;
       border: 1px solid #cbd5e1;
@@ -97,7 +94,6 @@
       display: flex;
       align-items: center;
     }
-    /* Holiday Operational Pause */
     .holiday-bar {
       border-radius: 6px;
       border: 1.5px dashed #f59e0b;
@@ -108,7 +104,6 @@
       align-items: center;
       min-width: 130px;
     }
-    /* Row Drag and Drop Styles */
     .swimlane-row.drag-over {
       border-top: 2.5px solid #4f46e5 !important;
       background-color: #f5f3ff !important;
@@ -480,7 +475,7 @@
       { id: "zb-1", lane: "zebra", title: "Zebra Cohort 1", date: "2027-01-21", endDate: "2027-04-29", location: "", color: "#334155", row: "top" },
       { id: "zb-2", lane: "zebra", title: "Zebra Cohort 2", date: "2027-05-20", endDate: "2027-08-26", location: "", color: "#334155", row: "bottom" },
 
-      // Capital Activation Events (Updated per Kim Folsom)
+      // Capital Activation Events
       { id: "cae-1", lane: "cae", title: "CAE Chicago", date: "2027-03-24", endDate: "2027-03-25", location: "", color: "#16a34a", row: "top" },
       { id: "cae-2", lane: "cae", title: "CAE Pittsburgh", date: "2027-04-07", endDate: "2027-04-08", location: "", color: "#16a34a", row: "bottom" },
       { id: "cae-3", lane: "cae", title: "CAE Twin Cities", date: "2027-05-05", endDate: "2027-05-06", location: "", color: "#16a34a", row: "top" },
@@ -488,15 +483,15 @@
       { id: "cae-5", lane: "cae", title: "CAE Baltimore, MD", date: "2027-09-22", endDate: "2027-09-23", location: "", color: "#16a34a", row: "top" },
       { id: "cae-6", lane: "cae", title: "CAE SoCal / San Diego", date: "2027-11-02", endDate: "2027-11-03", location: "", color: "#16a34a", row: "bottom" },
 
-      // RISE Event (Updated per Kim Folsom)
+      // RISE Event
       { id: "rise-1", lane: "rise", title: "RISE Chicago", date: "2027-04-12", endDate: "2027-04-13", location: "", color: "#475569", row: "top" },
       { id: "rise-2", lane: "rise", title: "RISE Newark", date: "2027-06-23", endDate: "2027-06-24", location: "", color: "#2563eb", row: "bottom" },
       { id: "rise-3", lane: "rise", title: "RISE Virtual (Tentative)", date: "2027-10-09", endDate: "2027-10-09", location: "", color: "#92400e", row: "top" },
       { id: "rise-4", lane: "rise", title: "RISE SoCal / San Diego", date: "2027-11-04", endDate: "2027-11-04", location: "", color: "#2563eb", row: "bottom" },
 
-      // SIFP Grant (Updated Q1 2027 to Apr 29 per Kim Folsom)
+      // SIFP Grant (Real Calendar Dates: Jan 21, Apr 22, Jul 22, Oct 28)
       { id: "sifp-1", lane: "sifp", title: "Q4 2026", date: "2027-01-21", endDate: "2027-01-21", location: "", color: "#0284c7", row: "top" },
-      { id: "sifp-2", lane: "sifp", title: "Q1 2027", date: "2027-04-29", endDate: "2027-04-29", location: "", color: "#0284c7", row: "bottom" },
+      { id: "sifp-2", lane: "sifp", title: "Q1 2027", date: "2027-04-22", endDate: "2027-04-22", location: "", color: "#0284c7", row: "bottom" },
       { id: "sifp-3", lane: "sifp", title: "Q2 2027", date: "2027-07-22", endDate: "2027-07-22", location: "", color: "#0284c7", row: "top" },
       { id: "sifp-4", lane: "sifp", title: "Q3 2027", date: "2027-10-28", endDate: "2027-10-28", location: "", color: "#0284c7", row: "bottom" },
 
@@ -508,26 +503,25 @@
       // WPO Event
       { id: "wpo-1", lane: "wpo", title: "WPO Summit", date: "2027-05-12", endDate: "2027-05-14", location: "Palm Springs", color: "#78350f", row: "top" },
 
-      // Board & Executive (New Row per Kim Folsom)
+      // Board & Executive
       { id: "brd-1", lane: "board", title: "FFCP Board Retreat", date: "2027-02-24", endDate: "2027-02-25", location: "", color: "#7c3aed", row: "top" },
       { id: "brd-2", lane: "board", title: "FFCDC In-person Board Retreat", date: "2027-07-27", endDate: "2027-07-28", location: "", color: "#7c3aed", row: "bottom" },
       { id: "brd-3", lane: "board", title: "Kim: Harvard OPM Unit 3", date: "2027-10-01", endDate: "2027-10-31", location: "", color: "#4f46e5", row: "top" },
       { id: "brd-4", lane: "board", title: "FFCP Annual Shareholder & Board Mtgs", date: "2027-11-04", endDate: "2027-11-04", location: "", color: "#7c3aed", row: "bottom" }
     ];
 
-    // Load custom lane ordering or fallback to default (v6/v3 loads updated Kim Folsom baseline)
     let swimlanes = JSON.parse(localStorage.getItem('roadmap_lanes_2027_v3')) || [...BASE_SWIMLANES];
-    let milestones = JSON.parse(localStorage.getItem('roadmap_milestones_2027_v6')) || [...INITIAL_MILESTONES];
+    let milestones = JSON.parse(localStorage.getItem('roadmap_milestones_2027_v7')) || [...INITIAL_MILESTONES];
     let showHolidays = false;
 
     function persistState() {
-      localStorage.setItem('roadmap_milestones_2027_v6', JSON.stringify(milestones));
+      localStorage.setItem('roadmap_milestones_2027_v7', JSON.stringify(milestones));
       localStorage.setItem('roadmap_lanes_2027_v3', JSON.stringify(swimlanes));
     }
 
     function revertToOriginal() {
       if (confirm("Reset all milestones and swimlane ordering back to master baseline?")) {
-        localStorage.removeItem('roadmap_milestones_2027_v6');
+        localStorage.removeItem('roadmap_milestones_2027_v7');
         localStorage.removeItem('roadmap_lanes_2027_v3');
         milestones = JSON.parse(JSON.stringify(INITIAL_MILESTONES));
         swimlanes = JSON.parse(JSON.stringify(BASE_SWIMLANES));
@@ -536,7 +530,6 @@
       }
     }
 
-    // Share Link Handler
     document.getElementById("shareLinkBtn").onclick = async () => {
       const btnText = document.getElementById("shareBtnText");
       try {
@@ -567,7 +560,6 @@
         rowEl.className = `grid grid-cols-[180px_1fr] swimlane-row ${lane.height} relative group`;
         rowEl.dataset.laneId = lane.id;
 
-        // Label Column with Grip Handle
         const labelCol = document.createElement("div");
         labelCol.className = "p-2.5 border-r-2 border-slate-900 font-bold text-slate-800 text-[13px] flex items-center justify-between bg-slate-50/70 select-none leading-snug";
 
@@ -588,7 +580,6 @@
         labelCol.appendChild(labelText);
         rowEl.appendChild(labelCol);
 
-        // Row Drag & Drop Handlers
         rowEl.addEventListener("dragstart", (e) => {
           if (!rowEl.draggable) {
             e.preventDefault();
@@ -632,7 +623,6 @@
           }
         });
 
-        // Timeline Container
         const timelineArea = document.createElement("div");
         timelineArea.className = "relative h-full grid grid-cols-12 w-full";
         
