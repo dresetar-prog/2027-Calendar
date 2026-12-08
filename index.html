@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>2027 Calendar Planner</title>
+  <title>2027 Calendar Planner | Founders First</title>
+  <link rel="canonical" href="https://dresetar-prog.github.io/2027-Calendar/">
 
   <!-- Browser Tab Favicon & Bookmark Icons -->
   <link rel="icon" type="image/jpeg" href="logo01.jpg">
@@ -11,14 +12,17 @@
   <link rel="apple-touch-icon" href="logo01.jpg">
 
   <!-- Hyperlink / Social Share Thumbnails (Open Graph & Twitter Cards) -->
-  <meta property="og:title" content="2027 Calendar Planner">
-  <meta property="og:description" content="Strategic Program Roadmap & Planning Dashboard">
+  <meta property="og:site_name" content="Founders First">
+  <meta property="og:title" content="2027 Strategic Program Roadmap & Calendar Planner">
+  <meta property="og:description" content="Interactive 2027 schedule for FastPath, Passport Community Masterclasses, Zebra Cohorts, Capital Activation Events, Grants, and Board Meetings.">
   <meta property="og:image" content="https://dresetar-prog.github.io/2027-Calendar/logo01.jpg">
+  <meta property="og:image:alt" content="Founders First 2027 Program Roadmap">
   <meta property="og:url" content="https://dresetar-prog.github.io/2027-Calendar/">
   <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="2027 Calendar Planner">
-  <meta name="twitter:description" content="Strategic Program Roadmap & Planning Dashboard">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2027 Strategic Program Roadmap & Calendar Planner">
+  <meta name="twitter:description" content="Interactive 2027 schedule for FastPath, Passport Community Masterclasses, Zebra Cohorts, Capital Activation Events, Grants, and Board Meetings.">
   <meta name="twitter:image" content="https://dresetar-prog.github.io/2027-Calendar/logo01.jpg">
 
   <!-- Tailwind CSS CDN -->
@@ -164,6 +168,12 @@
 
     <!-- Action Toolbar -->
     <div class="flex flex-wrap items-center gap-2">
+      <!-- Share Link Button -->
+      <button id="shareLinkBtn" class="flex items-center gap-2 px-3 py-2 text-xs font-semibold rounded-lg border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition shadow-sm" title="Copy public calendar link">
+        <i class="fa-solid fa-share-nodes text-indigo-600"></i>
+        <span id="shareBtnText">Share Link</span>
+      </button>
+
       <!-- Revert Button -->
       <button id="revertOriginalBtn" class="flex items-center gap-2 px-3 py-2 text-xs font-semibold rounded-lg border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 transition shadow-sm" title="Reset all dates and swimlanes to master baseline">
         <i class="fa-solid fa-rotate-left text-rose-600"></i>
@@ -211,8 +221,8 @@
   <div id="issueBanner" class="w-full max-w-[1440px] mb-4 bg-amber-50/80 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 flex items-start gap-3 shadow-sm no-print">
     <i class="fa-solid fa-calendar-check text-amber-600 text-sm mt-0.5"></i>
     <div class="flex-1">
-      <span class="font-bold">Operational Guidance:</span>
-      <span class="text-amber-800 ml-1">Thanksgiving Break (Nov 22–26) and Christmas Break (Dec 20–24) are hidden by default to keep cohorts clean. Click "Show Holidays" to toggle.</span>
+      <span class="font-bold">Operational Blackouts & Guidance:</span>
+      <span class="text-amber-800 ml-1">Jan (too cold for regional events), Jul–Aug (high holiday period, no regional events), and Dec (2028 prep, no events). Thanksgiving Break (Nov 22–26) and Christmas Break (Dec 20–24) are hidden by default—click "Show Holidays" to toggle.</span>
     </div>
     <button onclick="document.getElementById('issueBanner').classList.add('hidden')" class="text-amber-500 hover:text-amber-700">
       <i class="fa-solid fa-xmark text-sm"></i>
@@ -324,6 +334,7 @@
               <option value="sifp">SIFP Grant</option>
               <option value="national">National Grant</option>
               <option value="wpo">WPO Event</option>
+              <option value="board">Board & Executive</option>
             </select>
           </div>
           <div>
@@ -379,6 +390,7 @@
 
   <!-- SCRIPT ENGINE -->
   <script>
+    const SHARE_URL = "https://dresetar-prog.github.io/2027-Calendar/";
     const DAYS_IN_MONTH_2027 = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
     const MONTH_STARTS_2027 = [0];
     for (let i = 0; i < 11; i++) {
@@ -442,21 +454,22 @@
       { id: "rise", name: "RISE<br>Event", height: "min-h-[82px]" },
       { id: "sifp", name: "SIFP<br>Grant", height: "min-h-[82px]" },
       { id: "national", name: "National<br>Grant", height: "min-h-[82px]" },
-      { id: "wpo", name: "WPO<br>Event", height: "min-h-[80px]" }
+      { id: "wpo", name: "WPO<br>Event", height: "min-h-[80px]" },
+      { id: "board", name: "Board &<br>Executive", height: "min-h-[88px]" }
     ];
 
     const INITIAL_MILESTONES = [
       // FastPath Program
       { id: "fp-1", lane: "fastpath", title: "Spring FastPath", date: "2027-04-19", endDate: "2027-05-28", location: "", color: "#16a34a", row: "top" },
-      { id: "fp-2", lane: "fastpath", title: "Spring FastPath Pitch", date: "2027-06-03", endDate: "2027-06-04", location: "San Diego", color: "#dc2626", row: "bottom" },
+      { id: "fp-2", lane: "fastpath", title: "Spring FastPath Pitch", date: "2027-06-02", endDate: "2027-06-03", location: "San Diego", color: "#dc2626", row: "bottom" },
       { id: "fp-3", lane: "fastpath", title: "Fall FastPath", date: "2027-10-25", endDate: "2027-12-10", location: "", color: "#16a34a", row: "top" },
-      { id: "fp-4", lane: "fastpath", title: "Fall FastPath Pitch", date: "2027-12-16", endDate: "2027-12-17", location: "San Diego", color: "#dc2626", row: "bottom" },
+      { id: "fp-4", lane: "fastpath", title: "Fall FastPath Pitch", date: "2027-12-15", endDate: "2027-12-16", location: "San Diego", color: "#dc2626", row: "bottom" },
       
       // Holidays
       { id: "fp-pause", lane: "fastpath", title: "Thanksgiving Break", date: "2027-11-22", endDate: "2027-11-26", location: "Pause", color: "#d97706", row: "top", isHoliday: true },
       { id: "fp-xmas", lane: "fastpath", title: "Christmas Break", date: "2027-12-20", endDate: "2027-12-24", location: "Pause", color: "#d97706", row: "top", isHoliday: true },
       
-      // Passport Community Program (Multi-Week Phase Bars with Topics)
+      // Passport Community Program
       { id: "pc-1", lane: "passport", title: "MC 5: Marketing", date: "2027-01-12", endDate: "2027-03-02", location: "", color: "#475569", row: "top" },
       { id: "pc-2", lane: "passport", title: "MC 6: Operations", date: "2027-03-16", endDate: "2027-05-04", location: "", color: "#475569", row: "bottom" },
       { id: "pc-3", lane: "passport", title: "MC 7: Finance", date: "2027-05-18", endDate: "2027-07-06", location: "", color: "#475569", row: "top" },
@@ -467,23 +480,23 @@
       { id: "zb-1", lane: "zebra", title: "Zebra Cohort 1", date: "2027-01-21", endDate: "2027-04-29", location: "", color: "#334155", row: "top" },
       { id: "zb-2", lane: "zebra", title: "Zebra Cohort 2", date: "2027-05-20", endDate: "2027-08-26", location: "", color: "#334155", row: "bottom" },
 
-      // Capital Activation Events
-      { id: "cae-1", lane: "cae", title: "CAE New York City", date: "2027-02-01", endDate: "2027-02-03", location: "", color: "#16a34a", row: "top" },
-      { id: "cae-2", lane: "cae", title: "CAE Pittsburgh", date: "2027-04-06", endDate: "2027-04-08", location: "", color: "#16a34a", row: "bottom" },
-      { id: "cae-3", lane: "cae", title: "CAE Chicago", date: "2027-05-11", endDate: "2027-05-13", location: "", color: "#16a34a", row: "top" },
-      { id: "cae-4", lane: "cae", title: "CAE Twin Cities", date: "2027-08-17", endDate: "2027-08-19", location: "", color: "#16a34a", row: "bottom" },
-      { id: "cae-5", lane: "cae", title: "CAE Baltimore", date: "2027-10-05", endDate: "2027-10-07", location: "", color: "#16a34a", row: "top" },
-      { id: "cae-6", lane: "cae", title: "CAE San Diego", date: "2027-10-26", endDate: "2027-10-28", location: "", color: "#16a34a", row: "bottom" },
+      // Capital Activation Events (Updated per Kim Folsom)
+      { id: "cae-1", lane: "cae", title: "CAE Chicago", date: "2027-03-24", endDate: "2027-03-25", location: "", color: "#16a34a", row: "top" },
+      { id: "cae-2", lane: "cae", title: "CAE Pittsburgh", date: "2027-04-07", endDate: "2027-04-08", location: "", color: "#16a34a", row: "bottom" },
+      { id: "cae-3", lane: "cae", title: "CAE Twin Cities", date: "2027-05-05", endDate: "2027-05-06", location: "", color: "#16a34a", row: "top" },
+      { id: "cae-4", lane: "cae", title: "CAE NYC Brooklyn", date: "2027-06-09", endDate: "2027-06-10", location: "", color: "#16a34a", row: "bottom" },
+      { id: "cae-5", lane: "cae", title: "CAE Baltimore, MD", date: "2027-09-22", endDate: "2027-09-23", location: "", color: "#16a34a", row: "top" },
+      { id: "cae-6", lane: "cae", title: "CAE SoCal / San Diego", date: "2027-11-02", endDate: "2027-11-03", location: "", color: "#16a34a", row: "bottom" },
 
-      // RISE Event
-      { id: "rise-1", lane: "rise", title: "RISE Chicago", date: "2027-05-06", endDate: "2027-05-06", location: "", color: "#475569", row: "top" },
-      { id: "rise-2", lane: "rise", title: "RISE Newark", date: "2027-07-08", endDate: "2027-07-08", location: "", color: "#2563eb", row: "bottom" },
-      { id: "rise-3", lane: "rise", title: "RISE San Diego", date: "2027-10-21", endDate: "2027-10-21", location: "", color: "#2563eb", row: "bottom" },
-      { id: "rise-4", lane: "rise", title: "RISE TBD", date: "2027-12-09", endDate: "2027-12-09", location: "", color: "#92400e", row: "top" },
+      // RISE Event (Updated per Kim Folsom)
+      { id: "rise-1", lane: "rise", title: "RISE Chicago", date: "2027-04-12", endDate: "2027-04-13", location: "", color: "#475569", row: "top" },
+      { id: "rise-2", lane: "rise", title: "RISE Newark", date: "2027-06-23", endDate: "2027-06-24", location: "", color: "#2563eb", row: "bottom" },
+      { id: "rise-3", lane: "rise", title: "RISE Virtual (Tentative)", date: "2027-10-09", endDate: "2027-10-09", location: "", color: "#92400e", row: "top" },
+      { id: "rise-4", lane: "rise", title: "RISE SoCal / San Diego", date: "2027-11-04", endDate: "2027-11-04", location: "", color: "#2563eb", row: "bottom" },
 
-      // SIFP Grant
+      // SIFP Grant (Updated Q1 2027 to Apr 29 per Kim Folsom)
       { id: "sifp-1", lane: "sifp", title: "Q4 2026", date: "2027-01-21", endDate: "2027-01-21", location: "", color: "#0284c7", row: "top" },
-      { id: "sifp-2", lane: "sifp", title: "Q1 2027", date: "2027-04-22", endDate: "2027-04-22", location: "", color: "#0284c7", row: "bottom" },
+      { id: "sifp-2", lane: "sifp", title: "Q1 2027", date: "2027-04-29", endDate: "2027-04-29", location: "", color: "#0284c7", row: "bottom" },
       { id: "sifp-3", lane: "sifp", title: "Q2 2027", date: "2027-07-22", endDate: "2027-07-22", location: "", color: "#0284c7", row: "top" },
       { id: "sifp-4", lane: "sifp", title: "Q3 2027", date: "2027-10-28", endDate: "2027-10-28", location: "", color: "#0284c7", row: "bottom" },
 
@@ -493,29 +506,57 @@
       { id: "nat-3", lane: "national", title: "Veterans", date: "2027-11-09", endDate: "2027-11-09", location: "", color: "#d97706", row: "top" },
 
       // WPO Event
-      { id: "wpo-1", lane: "wpo", title: "WPO Summit", date: "2027-05-12", endDate: "2027-05-14", location: "Palm Springs", color: "#78350f", row: "top" }
+      { id: "wpo-1", lane: "wpo", title: "WPO Summit", date: "2027-05-12", endDate: "2027-05-14", location: "Palm Springs", color: "#78350f", row: "top" },
+
+      // Board & Executive (New Row per Kim Folsom)
+      { id: "brd-1", lane: "board", title: "FFCP Board Retreat", date: "2027-02-24", endDate: "2027-02-25", location: "", color: "#7c3aed", row: "top" },
+      { id: "brd-2", lane: "board", title: "FFCDC In-person Board Retreat", date: "2027-07-27", endDate: "2027-07-28", location: "", color: "#7c3aed", row: "bottom" },
+      { id: "brd-3", lane: "board", title: "Kim: Harvard OPM Unit 3", date: "2027-10-01", endDate: "2027-10-31", location: "", color: "#4f46e5", row: "top" },
+      { id: "brd-4", lane: "board", title: "FFCP Annual Shareholder & Board Mtgs", date: "2027-11-04", endDate: "2027-11-04", location: "", color: "#7c3aed", row: "bottom" }
     ];
 
-    // Load custom lane ordering or fallback to default
-    let swimlanes = JSON.parse(localStorage.getItem('roadmap_lanes_2027_v1')) || [...BASE_SWIMLANES];
-    let milestones = JSON.parse(localStorage.getItem('roadmap_milestones_2027_v4')) || [...INITIAL_MILESTONES];
+    // Load custom lane ordering or fallback to default (v6/v3 loads updated Kim Folsom baseline)
+    let swimlanes = JSON.parse(localStorage.getItem('roadmap_lanes_2027_v3')) || [...BASE_SWIMLANES];
+    let milestones = JSON.parse(localStorage.getItem('roadmap_milestones_2027_v6')) || [...INITIAL_MILESTONES];
     let showHolidays = false;
 
     function persistState() {
-      localStorage.setItem('roadmap_milestones_2027_v4', JSON.stringify(milestones));
-      localStorage.setItem('roadmap_lanes_2027_v1', JSON.stringify(swimlanes));
+      localStorage.setItem('roadmap_milestones_2027_v6', JSON.stringify(milestones));
+      localStorage.setItem('roadmap_lanes_2027_v3', JSON.stringify(swimlanes));
     }
 
     function revertToOriginal() {
       if (confirm("Reset all milestones and swimlane ordering back to master baseline?")) {
-        localStorage.removeItem('roadmap_milestones_2027_v4');
-        localStorage.removeItem('roadmap_lanes_2027_v1');
+        localStorage.removeItem('roadmap_milestones_2027_v6');
+        localStorage.removeItem('roadmap_lanes_2027_v3');
         milestones = JSON.parse(JSON.stringify(INITIAL_MILESTONES));
         swimlanes = JSON.parse(JSON.stringify(BASE_SWIMLANES));
         persistState();
         renderBoard();
       }
     }
+
+    // Share Link Handler
+    document.getElementById("shareLinkBtn").onclick = async () => {
+      const btnText = document.getElementById("shareBtnText");
+      try {
+        if (navigator.share) {
+          await navigator.share({
+            title: "2027 Strategic Program Roadmap",
+            text: "View the 2027 Founders First Program Calendar:",
+            url: SHARE_URL
+          });
+        } else {
+          await navigator.clipboard.writeText(SHARE_URL);
+          btnText.innerText = "Copied URL!";
+          setTimeout(() => { btnText.innerText = "Share Link"; }, 2200);
+        }
+      } catch (err) {
+        await navigator.clipboard.writeText(SHARE_URL);
+        btnText.innerText = "Copied URL!";
+        setTimeout(() => { btnText.innerText = "Share Link"; }, 2200);
+      }
+    };
 
     function renderBoard() {
       const container = document.getElementById("swimlanesBody");
@@ -535,7 +576,6 @@
         dragHandle.innerHTML = '<i class="fa-solid fa-grip-vertical"></i>';
         dragHandle.title = "Drag to reorder swimlane";
 
-        // Enable HTML5 drag ONLY when user grabs the handle
         dragHandle.addEventListener("mousedown", () => {
           rowEl.draggable = true;
         });
@@ -548,7 +588,7 @@
         labelCol.appendChild(labelText);
         rowEl.appendChild(labelCol);
 
-        // Row Drag & Drop Handlers for Vertical Reordering
+        // Row Drag & Drop Handlers
         rowEl.addEventListener("dragstart", (e) => {
           if (!rowEl.draggable) {
             e.preventDefault();
@@ -695,7 +735,6 @@
       });
     }
 
-    // Horizontal Dragging for Milestones/Bars
     function makeDraggable(element, item, isPhaseBar) {
       let isDragging = false;
       let startX = 0;
@@ -744,7 +783,6 @@
       });
     }
 
-    // Release row draggable on any mouseup anywhere
     window.addEventListener("mouseup", () => {
       document.querySelectorAll(".swimlane-row").forEach(r => {
         r.draggable = false;
