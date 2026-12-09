@@ -313,6 +313,8 @@
 
       </div>
 
+      <div id="roadmapHoverCard"></div>
+
       <!-- Slide Legend / Footer -->
       <div class="mt-5 flex flex-wrap items-center justify-between text-xs text-slate-500 font-medium pt-3 border-t border-slate-200">
         <div class="flex items-center gap-6">
@@ -516,9 +518,9 @@
     const INITIAL_MILESTONES = [
       // FastPath Program
       { id: "fp-1", lane: "fastpath", title: "Spring FastPath", date: "2027-04-19", endDate: "2027-05-28", location: "", color: "#16a34a", row: "top", notes: "Spring FastPath Cohort • Apr 19 – May 28, 2027 (Onboarding, Modules 1A–5 & 1:1 Coaching)" },
-      { id: "fp-2", lane: "fastpath", title: "Spring Pitch", date: "2027-06-02", endDate: "2027-06-03", location: "San Diego", color: "#dc2626", row: "bottom", notes: "Spring FastPath Pitch Showcase & Fireside Chat • Cooley LLP, San Diego ($1,000 1st Place Prize)" },
+      { id: "fp-2", lane: "fastpath", title: "Spring FastPath Pitch", date: "2027-06-02", endDate: "2027-06-03", location: "San Diego", color: "#dc2626", row: "bottom", notes: "Spring FastPath Pitch Showcase & Fireside Chat • Cooley LLP, San Diego ($1,000 1st Place Prize)" },
       { id: "fp-3", lane: "fastpath", title: "Fall FastPath", date: "2027-10-25", endDate: "2027-12-10", location: "", color: "#16a34a", row: "top", notes: "Fall FastPath Cohort • Oct 25 – Dec 10, 2027 (Pauses Nov 22–26 for Thanksgiving Break)" },
-      { id: "fp-4", lane: "fastpath", title: "Fall Pitch", date: "2027-12-15", endDate: "2027-12-16", location: "San Diego", color: "#dc2626", row: "bottom", notes: "Fall FastPath Pitch Showcase & Fireside Chat • Cooley LLP, San Diego ($1,000 1st Place Prize)" },
+      { id: "fp-4", lane: "fastpath", title: "Fall FastPath Pitch", date: "2027-12-15", endDate: "2027-12-16", location: "San Diego", color: "#dc2626", row: "bottom", notes: "Fall FastPath Pitch Showcase & Fireside Chat • Cooley LLP, San Diego ($1,000 1st Place Prize)" },
       
       // Holidays
       { id: "fp-pause", lane: "fastpath", title: "Thanksgiving", date: "2027-11-22", endDate: "2027-11-26", location: "Pause", color: "#d97706", row: "top", isHoliday: true, notes: "Thanksgiving Break • Program delivery pause across active cohorts" },
@@ -564,24 +566,24 @@
       { id: "wpo-1", lane: "wpo", title: "WPO Summit", date: "2027-05-12", endDate: "2027-05-14", location: "Palm Springs", color: "#78350f", row: "top", notes: "Women Presidents Organization (WPO) Entrepreneurial Excellence Summit • Palm Springs, CA" },
 
       // Board & Executive (brd-2 on top row so Nov 04 Annual Mtgs on bottom row never collides)
-      { id: "brd-1", lane: "board", title: "FFCP Retreat", date: "2027-02-24", endDate: "2027-02-25", location: "", color: "#7c3aed", row: "top", notes: "FFCP Board Retreat • Strategic planning & Q1 governance review" },
-      { id: "brd-2", lane: "board", title: "FFCDC Retreat", date: "2027-07-27", endDate: "2027-07-28", location: "", color: "#7c3aed", row: "top", notes: "FFCDC In-Person Board Retreat • Mid-year impact & capital deployment review" },
+      { id: "brd-1", lane: "board", title: "FFCP Board Retreat", date: "2027-02-24", endDate: "2027-02-25", location: "", color: "#7c3aed", row: "top", notes: "FFCP Board Retreat • Strategic planning & Q1 governance review" },
+      { id: "brd-2", lane: "board", title: "FFCDC Board Retreat", date: "2027-07-27", endDate: "2027-07-28", location: "", color: "#7c3aed", row: "top", notes: "FFCDC In-Person Board Retreat • Mid-year impact & capital deployment review" },
       { id: "brd-3", lane: "board", title: "Harvard OPM 3", date: "2027-10-01", endDate: "2027-10-31", location: "", color: "#4f46e5", row: "top", notes: "Kim: Harvard Business School Owner/President Management (OPM) Unit 3" },
-      { id: "brd-4", lane: "board", title: "Annual Mtgs", date: "2027-11-04", endDate: "2027-11-04", location: "", color: "#7c3aed", row: "bottom", notes: "FFCP Annual Shareholder & Board Meetings • Held in San Diego alongside RISE SoCal" }
+      { id: "brd-4", lane: "board", title: "Annual Shareholder Mtg", date: "2027-11-04", endDate: "2027-11-04", location: "", color: "#7c3aed", row: "bottom", notes: "FFCP Annual Shareholder & Board Meetings • Held in San Diego alongside RISE SoCal" }
     ];
 
     let swimlanes = JSON.parse(localStorage.getItem('roadmap_lanes_2027_v3')) || [...BASE_SWIMLANES];
-    let milestones = JSON.parse(localStorage.getItem('roadmap_milestones_2027_v8')) || [...INITIAL_MILESTONES];
+    let milestones = JSON.parse(localStorage.getItem('roadmap_milestones_2027_v9')) || [...INITIAL_MILESTONES];
     let showHolidays = false;
 
     function persistState() {
-      localStorage.setItem('roadmap_milestones_2027_v8', JSON.stringify(milestones));
+      localStorage.setItem('roadmap_milestones_2027_v9', JSON.stringify(milestones));
       localStorage.setItem('roadmap_lanes_2027_v3', JSON.stringify(swimlanes));
     }
 
     function revertToOriginal() {
       if (confirm("Reset all milestones, custom title, and swimlane ordering back to master baseline?")) {
-        localStorage.removeItem('roadmap_milestones_2027_v8');
+        localStorage.removeItem('roadmap_milestones_2027_v9');
         localStorage.removeItem('roadmap_lanes_2027_v3');
         localStorage.removeItem('roadmap_title_2027_v1');
         milestones = JSON.parse(JSON.stringify(INITIAL_MILESTONES));
@@ -796,13 +798,15 @@
 
           chip.addEventListener("mousemove", (e) => {
             const card = document.getElementById("roadmapHoverCard");
+            const slide = document.getElementById("roadmapSlide");
+            const rect = slide.getBoundingClientRect();
             const pad = 14;
-            let x = e.clientX + pad;
-            let y = e.clientY + pad;
-            if (x + 320 > window.innerWidth) x = e.clientX - 320 - pad;
-            if (y + 130 > window.innerHeight) y = e.clientY - 120 - pad;
-            card.style.left = x + "px";
-            card.style.top = y + "px";
+            let x = (e.clientX - rect.left) + pad;
+            let y = (e.clientY - rect.top) + pad;
+            if (x + 305 > rect.width) x = (e.clientX - rect.left) - 305 - pad;
+            if (y + 135 > rect.height) y = (e.clientY - rect.top) - 135 - pad;
+            card.style.left = Math.max(8, x) + "px";
+            card.style.top = Math.max(8, y) + "px";
           });
 
           chip.addEventListener("mouseleave", hideHoverCard);
@@ -1023,6 +1027,7 @@
   </script>
 </body>
 </html>
+
 
 
 
