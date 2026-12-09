@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
   <title>2027 Calendar Planner | Founders First</title>
   <link rel="canonical" href="https://2027-calendar.foundersfirstcdc.org/">
 
@@ -42,6 +43,7 @@
     .font-display {
       font-family: 'Space Grotesk', sans-serif;
     }
+    #roadmapSlide:fullscreen { overflow: auto; background: #ffffff; padding: 2rem; }
     .roadmap-canvas {
       min-width: 1250px;
       user-select: none;
@@ -428,6 +430,8 @@
       const dStr = d < 10 ? `0${d}` : `${d}`;
       return `${months[mIdx]} ${dStr}`;
     }
+
+    function escapeHtml(str) { return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
     function hexToRgba(hex, alpha) {
       let c = hex.replace('#', '');
@@ -906,5 +910,6 @@
   </script>
 </body>
 </html>
+
 
 
