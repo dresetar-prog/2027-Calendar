@@ -44,6 +44,7 @@
       font-family: 'Space Grotesk', sans-serif;
     }
     #roadmapSlide:fullscreen { overflow: auto; background: #ffffff; padding: 2rem; }
+    #roadmapSlide:fullscreen .swimlane-drag-handle, @media print { .swimlane-drag-handle { display: none !important; } }
     .roadmap-canvas {
       min-width: 1250px;
       user-select: none;
@@ -85,7 +86,7 @@
       overflow: hidden;
       display: flex;
       align-items: center;
-      min-width: 120px;
+      min-width: 148px;
     }
     .milestone-pin {
       border-radius: 9999px;
@@ -507,7 +508,7 @@
 
       // Board & Executive
       { id: "brd-1", lane: "board", title: "FFCP Board Retreat", date: "2027-02-24", endDate: "2027-02-25", location: "", color: "#7c3aed", row: "top" },
-      { id: "brd-2", lane: "board", title: "FFCDC In-person Board Retreat", date: "2027-07-27", endDate: "2027-07-28", location: "", color: "#7c3aed", row: "bottom" },
+      { id: "brd-2", lane: "board", title: "FFCDC In-person Board Retreat", date: "2027-07-27", endDate: "2027-07-28", location: "", color: "#7c3aed", row: "top" },
       { id: "brd-3", lane: "board", title: "Kim: Harvard OPM Unit 3", date: "2027-10-01", endDate: "2027-10-31", location: "", color: "#4f46e5", row: "top" },
       { id: "brd-4", lane: "board", title: "FFCP Annual Shareholder & Board Mtgs", date: "2027-11-04", endDate: "2027-11-04", location: "", color: "#7c3aed", row: "bottom" }
     ];
@@ -528,7 +529,8 @@
         milestones = JSON.parse(JSON.stringify(INITIAL_MILESTONES));
         swimlanes = JSON.parse(JSON.stringify(BASE_SWIMLANES));
         persistState();
-        renderBoard();
+        const savedTitle = localStorage.getItem('roadmap_title_2027_v1'); if (savedTitle) document.getElementById('chartMainTitle').innerText = savedTitle; document.getElementById('chartMainTitle').addEventListener('input', (e) => localStorage.setItem('roadmap_title_2027_v1', e.target.innerText));
+    renderBoard();
       }
     }
 
@@ -621,7 +623,8 @@
             const [movedLane] = swimlanes.splice(fromIdx, 1);
             swimlanes.splice(toIdx, 0, movedLane);
             persistState();
-            renderBoard();
+            const savedTitle = localStorage.getItem('roadmap_title_2027_v1'); if (savedTitle) document.getElementById('chartMainTitle').innerText = savedTitle; document.getElementById('chartMainTitle').addEventListener('input', (e) => localStorage.setItem('roadmap_title_2027_v1', e.target.innerText));
+    renderBoard();
           }
         });
 
@@ -656,7 +659,7 @@
           const isHoliday = !!item.isHoliday;
 
           const chip = document.createElement("div");
-          chip.dataset.id = item.id;
+          chip.dataset.id = item.id; chip.title = `${item.title} (${dateText})`;
           chip.className = "milestone-entity pointer-events-auto cursor-pointer";
 
           const verticalOffset = item.row === "bottom" ? "bottom: 10px;" : "top: 10px;";
@@ -767,7 +770,8 @@
           }
 
           persistState();
-          renderBoard();
+          const savedTitle = localStorage.getItem('roadmap_title_2027_v1'); if (savedTitle) document.getElementById('chartMainTitle').innerText = savedTitle; document.getElementById('chartMainTitle').addEventListener('input', (e) => localStorage.setItem('roadmap_title_2027_v1', e.target.innerText));
+    renderBoard();
         }
 
         window.addEventListener("mousemove", onMouseMove);
@@ -847,7 +851,8 @@
       }
 
       persistState();
-      renderBoard();
+      const savedTitle = localStorage.getItem('roadmap_title_2027_v1'); if (savedTitle) document.getElementById('chartMainTitle').innerText = savedTitle; document.getElementById('chartMainTitle').addEventListener('input', (e) => localStorage.setItem('roadmap_title_2027_v1', e.target.innerText));
+    renderBoard();
       modal.classList.add("hidden");
     };
 
@@ -856,7 +861,8 @@
       if (confirm("Remove this item from the roadmap?")) {
         milestones = milestones.filter(m => m.id !== id);
         persistState();
-        renderBoard();
+        const savedTitle = localStorage.getItem('roadmap_title_2027_v1'); if (savedTitle) document.getElementById('chartMainTitle').innerText = savedTitle; document.getElementById('chartMainTitle').addEventListener('input', (e) => localStorage.setItem('roadmap_title_2027_v1', e.target.innerText));
+    renderBoard();
         modal.classList.add("hidden");
       }
     };
@@ -867,7 +873,8 @@
     toggleHolidaysBtn.onclick = () => {
       showHolidays = !showHolidays;
       document.getElementById("holidaysBtnText").innerText = showHolidays ? "Hide Holidays" : "Show Holidays";
-      renderBoard();
+      const savedTitle = localStorage.getItem('roadmap_title_2027_v1'); if (savedTitle) document.getElementById('chartMainTitle').innerText = savedTitle; document.getElementById('chartMainTitle').addEventListener('input', (e) => localStorage.setItem('roadmap_title_2027_v1', e.target.innerText));
+    renderBoard();
     };
 
     const presBtn = document.getElementById("presentationModeBtn");
@@ -906,10 +913,12 @@
       link.click();
     };
 
+    const savedTitle = localStorage.getItem('roadmap_title_2027_v1'); if (savedTitle) document.getElementById('chartMainTitle').innerText = savedTitle; document.getElementById('chartMainTitle').addEventListener('input', (e) => localStorage.setItem('roadmap_title_2027_v1', e.target.innerText));
     renderBoard();
   </script>
 </body>
 </html>
+
 
 
 
