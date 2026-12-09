@@ -155,7 +155,7 @@
       <div class="flex items-center gap-3.5">
         <img src="logo01.jpg" alt="Logo" class="w-10 h-10 rounded-full object-cover shadow-sm border border-slate-200">
         <div>
-          <h1 class="text-2xl font-bold tracking-tight text-slate-900">2027</h1>
+          <h1 class="text-2xl font-bold tracking-tight text-slate-900">2027 Program Roadmap</h1>
           <p class="text-xs text-slate-500 font-medium">Drag milestones horizontally &bull; Use handles (⋮⋮) to reorder swimlanes</p>
         </div>
       </div>
@@ -217,7 +217,7 @@
     <i class="fa-solid fa-calendar-check text-amber-600 text-sm mt-0.5"></i>
     <div class="flex-1">
       <span class="font-bold">Operational Blackouts & Guidance:</span>
-      <span class="text-amber-800 ml-1">Jan (too cold for regional events), Jul–Aug (high holiday period, no regional events), and Dec (2028 prep, no events). Thanksgiving Break (Nov 22–26) and Christmas Break (Dec 20–24) are hidden by default—click "Show Holidays" to toggle.</span>
+      <span class="text-amber-800 ml-1">Jan (too cold for in-person regional events), Jul–Aug (high holiday period, no in-person regional events), and Dec (2028 prep, no events). Thanksgiving Break (Nov 22–26) and Christmas Break (Dec 20–24) are hidden by default—click "Show Holidays" to toggle.</span>
     </div>
     <button onclick="document.getElementById('issueBanner').classList.add('hidden')" class="text-amber-500 hover:text-amber-700">
       <i class="fa-solid fa-xmark text-sm"></i>
@@ -230,9 +230,7 @@
       
       <!-- Chart Title -->
       <div class="text-center mb-6">
-        <h2 id="chartMainTitle" class="text-3xl font-extrabold text-slate-900 tracking-tight cursor-pointer hover:bg-slate-50 px-3 py-1 rounded inline-block transition" title="Click to edit title" contenteditable="true">
-          2027
-        </h2>
+        <h2 id="chartMainTitle" class="text-3xl font-extrabold text-slate-900 tracking-tight cursor-pointer hover:bg-slate-50 px-3 py-1 rounded inline-block transition" title="Click to edit title" contenteditable="true">2027 Program Roadmap</h2>
       </div>
 
       <!-- Main Swimlane Grid Table -->
@@ -674,8 +672,8 @@
             chip.innerHTML = `
               <span class="w-4 h-4 rounded flex-shrink-0 bg-amber-500 text-white flex items-center justify-center text-[8px] font-bold mr-2">P</span>
               <div class="leading-tight">
-                <div class="font-bold text-amber-950 text-[11px]">${item.title}</div>
-                <div class="text-[9.5px] text-amber-800 font-medium">${dateText}</div>
+                <div class="font-bold text-amber-950 text-[11px]">${escapeHtml(item.title)}</div>
+                <div class="text-[9.5px] text-amber-800 font-medium">${escapeHtml(dateText)}</div>
               </div>
             `;
           } else if (isPhaseBar) {
@@ -686,8 +684,8 @@
             chip.innerHTML = `
               <div class="w-1.5 self-stretch flex-shrink-0" style="background-color: ${itemColor};"></div>
               <div class="px-2.5 py-1 leading-tight overflow-hidden">
-                <div class="font-bold text-slate-900 text-[11px] truncate tracking-tight">${item.title}</div>
-                <div class="text-[9.5px] text-slate-600 font-semibold whitespace-nowrap">${dateText}</div>
+                <div class="font-bold text-slate-900 text-[11px] truncate tracking-tight">${escapeHtml(item.title)}</div>
+                <div class="text-[9.5px] text-slate-600 font-semibold whitespace-nowrap">${escapeHtml(dateText)}</div>
               </div>
             `;
           } else {
@@ -704,8 +702,8 @@
             chip.innerHTML = `
               <span class="w-2.5 h-2.5 rounded-full flex-shrink-0" style="background-color: ${itemColor};"></span>
               <div class="leading-tight ${isNearRightEdge ? 'text-right' : 'text-left'}">
-                <div class="font-semibold text-slate-800 text-[11px] whitespace-nowrap">${item.title}</div>
-                <div class="text-[9.5px] text-slate-500 font-medium whitespace-nowrap">${dateText}</div>
+                <div class="font-semibold text-slate-800 text-[11px] whitespace-nowrap">${escapeHtml(item.title)}</div>
+                <div class="text-[9.5px] text-slate-500 font-medium whitespace-nowrap">${escapeHtml(dateText)}</div>
               </div>
             `;
           }
@@ -908,4 +906,5 @@
   </script>
 </body>
 </html>
+
 
